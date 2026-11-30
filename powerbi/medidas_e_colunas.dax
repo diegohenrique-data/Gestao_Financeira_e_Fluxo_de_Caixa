@@ -1,0 +1,21 @@
+// Extraído automaticamente do(s) arquivo(s) .pbix deste repositório.
+// Fórmulas DAX (medidas, colunas e tabelas calculadas).
+
+// ################ Arquivo: MINI PROJETO 5.pbix ################
+
+// ===== Medidas =====
+// Tabela: Medidas Indicadores Financeiros
+TotalReceitas =
+CALCULATE(SUM(DadosFinanceiros[valor]), DadosFinanceiros[Tipo] = "Receitas")
+
+// Tabela: Medidas Indicadores Financeiros
+TotalDespesas =
+CALCULATE(SUM(DadosFinanceiros[valor]), DadosFinanceiros[Tipo] = "Despesas")
+
+// Tabela: Medidas Indicadores Financeiros
+Lucro =
+[TotalReceitas] - [TotalDespesas]
+
+// Tabela: Medidas Indicadores Financeiros
+MargemLucro =
+DIVIDE([Lucro], [TotalReceitas], 0)
